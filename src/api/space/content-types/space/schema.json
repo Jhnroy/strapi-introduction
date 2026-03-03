@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "spaces",
+  "info": {
+    "singularName": "space",
+    "pluralName": "spaces",
+    "displayName": "space"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "price": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "enumeration",
+      "enum": [
+        "OPEN",
+        "CLOSE",
+        "DRAFT",
+        "PENDING"
+      ]
+    },
+    "quantity": {
+      "type": "integer"
+    },
+    "account": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::account.account",
+      "inversedBy": "spaces"
+    }
+  }
+}
